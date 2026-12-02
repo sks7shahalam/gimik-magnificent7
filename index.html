@@ -38,7 +38,7 @@ header{position:absolute;top:5cqh;left:8cqw;right:8cqw;text-align:center;padding
  clip-path:polygon(4cqw 0,calc(100% - 4cqw) 0,100% 4cqw,100% 100%,0 100%,0 4cqw);box-shadow:0 0 5cqw rgba(46,230,255,.3)}
 h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:7.4cqw;line-height:1.1;color:#e8fbff;letter-spacing:.3cqw}
 header p{margin-top:2cqw;font-size:3.5cqw;font-weight:600;letter-spacing:.4cqw;white-space:nowrap;color:#bff6ff}
-#scan{position:absolute;left:50%;top:45.5cqh;width:68cqw;aspect-ratio:1;transform:translate(-50%,-50%);cursor:pointer}
+#scan{position:absolute;left:50%;top:42.5cqh;width:62cqw;aspect-ratio:1;transform:translate(-50%,-50%);cursor:pointer}
 .ring{position:absolute;border-radius:50%;inset:0;border:.5cqw solid transparent}
 .r1{border-color:var(--c) transparent var(--c) transparent;animation:spin 8s linear infinite;box-shadow:0 0 3cqw rgba(46,230,255,.5)}
 .r2{inset:-4cqw;border:.25cqw dashed rgba(46,230,255,.5);animation:spin 20s linear infinite reverse}
@@ -54,19 +54,19 @@ header p{margin-top:2cqw;font-size:3.5cqw;font-weight:600;letter-spacing:.4cqw;w
  background:linear-gradient(90deg,transparent,#fff,var(--c),#fff,transparent);box-shadow:0 0 3cqw var(--c),0 0 8cqw var(--c);
  animation:sweep 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes sweep{0%,100%{top:12%}50%{top:86%}}
-.side{position:absolute;bottom:19cqh;left:8cqw;right:8cqw;display:grid;grid-template-columns:1.15fr 1fr;gap:4cqw;align-items:end}
+.side{position:absolute;bottom:25cqh;left:8cqw;right:8cqw;display:grid;grid-template-columns:1.15fr 1fr;gap:4cqw;align-items:end}
 canvas{width:100%;height:12cqw;display:block}
 ul{list-style:none;white-space:nowrap;font-size:3.3cqw;font-weight:600;letter-spacing:.3cqw}
 li{display:flex;align-items:center;gap:2cqw;margin-top:1.2cqw;opacity:.75}
 li i{width:3.6cqw;height:3.6cqw;border:.3cqw solid var(--c);display:grid;place-items:center;font-style:normal;font-size:3cqw}
 li.done{opacity:1;color:var(--ok)}li.done i{border-color:var(--ok)}li.done i::after{content:"✓"}
-.bar{position:absolute;bottom:5cqh;left:8cqw;right:8cqw;padding:3cqw;border:.3cqw solid rgba(46,230,255,.6);background:rgba(4,30,40,.6)}
+.bar{position:absolute;bottom:11.5cqh;left:8cqw;right:8cqw;padding:3cqw;border:.3cqw solid rgba(46,230,255,.6);background:rgba(4,30,40,.6)}
 #status{font-family:Orbitron,sans-serif;font-weight:700;font-size:5cqw;letter-spacing:.4cqw}
 .track{margin-top:2cqw;height:5cqw;border:.3cqw solid var(--c);padding:.6cqw;display:flex;gap:.6cqw}
 .track b{flex:1;background:var(--c);opacity:.12;box-shadow:0 0 1.5cqw var(--c)}
 .track b.on{opacity:1}
 #pct{float:right;font-family:Orbitron,sans-serif;font-size:4cqw;opacity:.9}
-.hint{position:absolute;top:68.5cqh;left:0;right:0;text-align:center;font-size:3.6cqw;letter-spacing:.5cqw;font-weight:600;animation:blink 1.4s ease-in-out infinite}
+.hint{position:absolute;top:64.5cqh;left:0;right:0;text-align:center;font-size:3.6cqw;letter-spacing:.5cqw;font-weight:600;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 /* GEGAR */
 .shake{animation:shake .09s linear infinite}
@@ -88,6 +88,11 @@ li.done{opacity:1;color:var(--ok)}li.done i{border-color:var(--ok)}li.done i::af
 #granted small{font-size:3.6cqw;letter-spacing:.4cqw;opacity:.75;color:#bfffe0}
 .done #granted h2{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(2.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.event{position:absolute;bottom:3.4cqh;left:6cqw;right:6cqw;text-align:center;line-height:1.25}
+.event b{display:block;font-family:Orbitron,sans-serif;font-weight:700;font-size:3.05cqw;letter-spacing:.15cqw;color:#e8fbff}
+.event span{display:block;font-size:3.3cqw;font-weight:700;letter-spacing:.5cqw;color:var(--c)}
+#granted .ev{margin-top:2cqw;font-family:Orbitron,sans-serif;font-weight:700;font-size:4.6cqw;line-height:1.3;color:#fff;
+ text-shadow:0 0 2cqw rgba(93,255,176,.6);padding:0 6cqw}
 #reset{position:absolute;top:0;left:0;width:14cqw;height:14cqw;z-index:9;opacity:0}
 @media(prefers-reduced-motion:reduce){.r1,.r2,#laser{animation:none}}
 </style>
@@ -108,12 +113,14 @@ li.done{opacity:1;color:var(--ok)}li.done i{border-color:var(--ok)}li.done i::af
    <ul id="checks"><li><i></i>BIOMETRIC SCAN</li><li><i></i>HAND RECOGNITION</li><li><i></i>IDENTITY VERIFICATION</li></ul>
    <canvas id="wave"></canvas>
   </div>
+  <div class="event glow"><b>MAJLIS ANUGERAH KECEMERLANGAN KOKURIKULUM 2026</b><span>SK SEKSYEN 7 SHAH ALAM</span></div>
   <div class="bar"><span id="pct">0%</span><div id="status" class="glow">STANDBY</div><div class="track" id="track"></div></div>
  </div>
  <div id="flash"></div>
  <div id="granted">
   <h2>ACCESS<br>GRANTED</h2>
-  <p id="t1">MAJLIS DIRASMIKAN</p>
+  <p id="t1">DENGAN RASMINYA DIBUKA</p>
+  <div class="ev">MAJLIS ANUGERAH<br>KECEMERLANGAN<br>KOKURIKULUM 2026</div>
   <small id="t2">SK SEKSYEN 7 SHAH ALAM</small>
  </div>
  <button id="reset" aria-label="Set semula"></button>
