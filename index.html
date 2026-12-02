@@ -128,10 +128,16 @@ track.innerHTML=Array.from({length:14},()=>'<b></b>').join('');
 const bars=[...track.children];
 let state='idle',t0=0,ac=null,osc=null,gain=null;
 
-function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();}catch(e){ac=null}}
+function audio(){ // cipta AudioContext baharu setiap kali (iPad kadang 'tidurkan' yang lama)
+ try{if(ac&&ac.close)ac.close().catch(()=>{});}catch(e){}
+ try{ac=new (window.AudioContext||window.webkitAudioContext)();unlock();}catch(e){ac=null}}
+function unlock(){if(!ac)return;try{if(ac.state!=='running')ac.resume().catch(()=>{});
+ const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0);}catch(e){}}
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlock()});
 function hum(on){if(!ac)return;try{
  if(on){osc=ac.createOscillator();gain=ac.createGain();osc.type='sawtooth';osc.frequency.value=70;
-  gain.gain.value=0.0001;osc.connect(gain).connect(ac.destination);osc.start();
+  gain.gain.setValueAtTime(0.0001,ac.currentTime);osc.frequency.setValueAtTime(70,ac.currentTime);osc.connect(gain).connect(ac.destination);osc.start();
   gain.gain.exponentialRampToValueAtTime(0.18,ac.currentTime+0.3);
   osc.frequency.linearRampToValueAtTime(320,ac.currentTime+SCAN_MS/1000);}
  else if(osc){gain.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.2);osc.stop(ac.currentTime+0.25);osc=null}
@@ -171,9 +177,17 @@ function reset(){
  bars.forEach(b=>b.classList.remove('on'));lis.forEach(l=>l.classList.remove('done'));
  pct.textContent='0%';status.textContent='STANDBY';
 }
-scan.addEventListener('pointerdown',start);
-document.querySelector('.hint').addEventListener('pointerdown',start);
-document.getElementById('reset').addEventListener('click',e=>{e.stopPropagation();reset()});
+// Kesan serta-merta: sentuhan pertama di MANA-MANA bahagian skrin terus mula imbas
+const isReset=e=>e.target&&e.target.id==='reset';
+document.addEventListener('touchstart',e=>{
+ if(isReset(e)){e.preventDefault();reset();return}
+ start(e);
+},{passive:false,capture:true});
+document.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')return; // sentuhan dah diurus oleh touchstart
+ if(isReset(e)){reset();return}
+ start(e);
+},true);
 addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')reset();if(e.key===' '||e.key==='Enter')start()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 
